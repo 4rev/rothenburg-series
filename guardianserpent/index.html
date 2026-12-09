@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Guardian Serpent — Documentation | Unreal Engine 5 Plugin</title>
+<meta name=description content="Documentation for Guardian Serpent, an Unreal Engine 5.8 code plugin: a procedural snake that coils round what it guards, threatens, strikes, grabs its prey and splits when shot. Multiplayer ready.">
+<meta property="og:title" content="Guardian Serpent — Documentation">
+<meta property="og:description" content="A procedural guardian snake for Unreal Engine 5.8: coils, threatens, strikes, grabs, splits when shot. Multiplayer ready.">
+<meta property="og:image" content="https://4rev.github.io/rothenburg-series/guardianserpent/og.jpg">
+<link rel=preconnect href="https://fonts.googleapis.com">
+<link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel=stylesheet>
+<style>
+:root{
+  --paper:#F1F1EE; --ink:#1D2325; --muted:#59646A; --rule:#BCC1BE;
+  --gold:#C79E56; --teal:#1F6455; --panel:#E5E6E1; --code:#20262A;
+  --sans:'Archivo Narrow','Arial Narrow',Arial,sans-serif;
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.62;-webkit-text-size-adjust:100%}
+.masthead{border-bottom:1px solid var(--rule);background:var(--paper)}
+.masthead .in{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap}
+.masthead a.home{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;
+  font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.masthead a.home:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.masthead a.buy{font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;
+  font-size:11px;font-weight:700;text-decoration:none;color:var(--paper);background:var(--teal);
+  padding:7px 13px;border-radius:2px;white-space:nowrap}
+.masthead a.buy:hover{background:var(--ink)}
+.masthead .sheet{margin-left:auto;font-family:var(--sans);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;
+  grid-template-columns:232px minmax(0,1fr);gap:52px;align-items:start}
+nav.toc{position:sticky;top:24px;padding:34px 0 40px;font-family:var(--sans);font-size:13.5px;
+  max-height:calc(100vh - 48px);overflow-y:auto}
+nav.toc .hd{text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;color:var(--muted);
+  padding-bottom:9px;margin-bottom:11px;border-bottom:1px solid var(--rule)}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0;line-height:1.35}
+nav.toc a:hover{color:var(--teal)}
+nav.toc a.l3{padding-left:13px;font-size:12.5px;color:#8C9492}
+main{padding:34px 0 96px;min-width:0}
+h1{font-family:var(--sans);font-weight:700;font-size:42px;line-height:1.08;margin:.1em 0 .1em;
+  letter-spacing:-.01em}
+h1+p{font-size:20px;color:var(--muted);margin-top:.5em}
+h2{font-family:var(--sans);font-weight:600;font-size:26px;margin:2.5em 0 .55em;
+  padding-bottom:.28em;border-bottom:1px solid var(--rule);letter-spacing:-.005em}
+h3{font-family:var(--sans);font-weight:600;font-size:19px;margin:2em 0 .4em;color:var(--teal)}
+h4{font-family:var(--sans);font-weight:600;font-size:16px;margin:1.6em 0 .35em;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+p{margin:.85em 0}
+a{color:var(--teal)}
+strong{font-weight:600}
+hr{border:0;border-top:1px solid var(--rule);margin:2.6em 0}
+ul,ol{margin:.85em 0;padding-left:1.35em}
+li{margin:.34em 0}
+code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.855em;
+  background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:.06em .35em;
+  white-space:nowrap}
+pre{background:var(--code);color:#DEE3DF;padding:16px 18px;border-radius:4px;overflow-x:auto;
+  font-size:14px;line-height:1.55;margin:1.2em 0}
+pre code{background:none;border:0;padding:0;color:inherit;white-space:pre;font-size:inherit}
+blockquote{margin:1.2em 0;padding:.1em 0 .1em 18px;border-left:3px solid var(--gold);
+  color:var(--muted)}
+.tw{overflow-x:auto;margin:1.3em 0;border:1px solid var(--rule);border-radius:4px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15.5px;font-family:var(--sans)}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{background:var(--panel);font-weight:600;font-size:12px;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td code{white-space:normal}
+footer{border-top:1px solid var(--rule);margin-top:20px;padding:26px 24px 52px;
+  font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+footer .in{max-width:1180px;margin:0 auto;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  nav.toc{position:static;max-height:none;padding:22px 0 6px;
+    border-bottom:1px solid var(--rule);margin-bottom:8px}
+  h1{font-size:33px} body{font-size:17px}
+}
+</style>
+
+</head>
+<body>
+<header class=masthead><div class=in>
+  <a class=home href="https://4rev.github.io/rothenburg-series/">&#8592; The Rothenburg Series</a>
+  <span class=sheet>Guardian Serpent &middot; Documentation &middot; v1.0 &middot; UE 5.8</span>
+</div></header>
+<div class=wrap>
+<nav class=toc><div class=hd>Contents</div>
+<a class="l2" href="#quick-start-2-minutes">Quick start (2 minutes)</a>
+<a class="l2" href="#what-it-reacts-to">What it reacts to</a>
+<a class="l2" href="#your-characters-optional">Your characters (optional)</a>
+<a class="l2" href="#multiplayer">Multiplayer</a>
+<a class="l2" href="#performance-measured-development-editor-ryzen-7-5800hs-laptop">Performance (measured, Development editor, Ryzen 7 5800HS laptop)</a>
+<a class="l2" href="#look">Look</a>
+<a class="l2" href="#console-for-tuning">Console (for tuning)</a>
+<a class="l2" href="#requirements">Requirements</a>
+</nav>
+<main>
+<h1 id="guardian-serpent">Guardian Serpent</h1>
+<p>A procedural snake for Unreal Engine 5.8. It coils round whatever it guards, watches, threatens, strikes, grabs its<br>
+prey, and splits in two when shot. It also crawls free. Fully in C++, works in multiplayer, no Blueprint needed.</p>
+<h2 id="quick-start-2-minutes">Quick start (2 minutes)</h2>
+<ol>
+<li>Copy the <code class="notranslate">GuardianSerpent</code> folder into your project's <code class="notranslate">Plugins</code> folder (or install it from Fab) and enable it.</li>
+<li>In the Content Browser, open <strong>Settings</strong> and tick <strong>Show Plugin Content</strong> (and <strong>Show Engine Content</strong> if Fab installed<br>
+the plugin to the engine). Open <strong>Plugins &gt; GuardianSerpent Content &gt; Demo &gt; Map_SerpentDemo</strong> and press <strong>Play</strong>.<br>
+Walk to the tomb, take the gold, get bitten. The first Play compiles shaders for a minute.</li>
+<li>In your own level, drag <strong>Guardian Serpent</strong> from the Place Actors panel:
+<ul>
+<li>set <strong>Guard Target</strong> to any actor with a static mesh (a chest, a statue, a tomb): the snake coils round it;</li>
+<li>leave <strong>Guard Target</strong> empty: the snake crawls free round where you placed it.</li>
+</ul>
+</li>
+<li>Tune it under <strong>Details → Settings</strong> (about 45 settings in groups: Guard, Attack, Rage, Movement, Damage, Look, Sound, Performance).</li>
+</ol>
+<h2 id="what-it-reacts-to">What it reacts to</h2>
+<div class=tw><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>How to send it</th>
+<th>What the snake does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A character comes close</td>
+<td>nothing to do: any <code class="notranslate">ACharacter</code> is prey</td>
+<td>watches, then threatens, then strikes</td>
+</tr>
+<tr>
+<td>Gunfire</td>
+<td><code class="notranslate">ApplyPointDamage</code> (normal UE damage)</td>
+<td>enraged: charges the closest player it sees; a body shot splits it (up to 4 pieces), 3 head shots kill it</td>
+</tr>
+<tr>
+<td>Explosion</td>
+<td><code class="notranslate">ApplyRadialDamage</code></td>
+<td>the blast kills it</td>
+</tr>
+<tr>
+<td>Melee / blade</td>
+<td><strong>Cut Serpents In Circle</strong> (Blueprint)</td>
+<td>a cut near the head kills it; further back it splits</td>
+</tr>
+<tr>
+<td>Treasure picked up</td>
+<td><strong>Notify Serpent Treasure Taken</strong></td>
+<td>the guardian charges the thief</td>
+</tr>
+<tr>
+<td>Treasure dropped</td>
+<td><strong>Notify Serpent Treasure Dropped</strong></td>
+<td>stops treating that character as the thief</td>
+</tr>
+<tr>
+<td>A noise</td>
+<td><strong>Report Serpent Disturbance</strong></td>
+<td>a guardian turns its head there</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spawn at runtime with <strong>Spawn Guardian Serpent</strong> (an actor to guard) or <strong>Spawn Crawling Serpent</strong> (a place and a<br>
+direction). Both run on the server only.</p>
+<h2 id="your-characters-optional">Your characters (optional)</h2>
+<p>Out of the box every <code class="notranslate">ACharacter</code> is prey and dies by the plugin's ragdoll. If your game needs more, implement the<br>
+<code class="notranslate">SerpentPrey</code> interface on your character (C++ or Blueprint):</p>
+<div class=tw><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">IsPreyDead</code></td>
+<td>tell the snake your character is already dead or out of play</td>
+</tr>
+<tr>
+<td><code class="notranslate">CanSerpentTarget</code></td>
+<td>hide a character from snakes (same team, invisible, cut-scene)</td>
+</tr>
+<tr>
+<td><code class="notranslate">OnSerpentGrab</code></td>
+<td>react when the jaws close (sound, camera, UI)</td>
+</tr>
+<tr>
+<td><code class="notranslate">OnSerpentKill</code></td>
+<td>run your game's own death; return true so the plugin does not ragdoll it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your character needs a physics asset for the ragdoll and the grab.</p>
+<h2 id="multiplayer">Multiplayer</h2>
+<p>The server runs the snake. Clients receive the body (50 points, compressed) and smooth it. Fast moments (warning,<br>
+strike, hold) send 30 times a second, calm ones 15, far calm snakes 4. Tested with a listen server and a client<br>
+at 150 ms ping and 3% packet loss.</p>
+<h2 id="performance-measured-development-editor-ryzen-7-5800hs-laptop">Performance (measured, Development editor, Ryzen 7 5800HS laptop)</h2>
+<div class=tw><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Game thread per snake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active, in view, hunting</td>
+<td>0.15 to 0.22 ms</td>
+</tr>
+<tr>
+<td>Far and calm (distance LOD, default 40 m)</td>
+<td>0.008 to 0.015 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>20 active snakes cost about 3 ms. A packaged game is faster. The distance is under Details → Settings → Performance.</p>
+<h2 id="look">Look</h2>
+<ul>
+<li><strong>Skin</strong>: procedural scales by default (<code class="notranslate">M_SnakeSkin</code>, colours and band brightness in Settings → Look).<br>
+A textured skin (<code class="notranslate">M_SnakeSkinTex</code>) is one switch away (<code class="notranslate">Textured Skin</code>).</li>
+<li><strong>Head</strong>: a skinned head with a moving jaw, fangs and a forked tongue.</li>
+<li><strong>Sounds</strong>: hiss, warning rattle, strike, bite and death, with a voice limit and distance fade.</li>
+</ul>
+<h2 id="console-for-tuning">Console (for tuning)</h2>
+<p>Every setting also has a console variable <code class="notranslate">Serpent.&lt;Name&gt;</code>. A value changed from its default overrides that setting<br>
+on every snake, so you can tune live in Play and then copy the number into Details.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Unreal Engine 5.8, Win64.</li>
+<li>Plugins (enabled automatically): Procedural Mesh Component, Enhanced Input (demo map only).</li>
+<li>The whole plugin content folder is always cooked (<code class="notranslate">Config/Game.ini</code>), because the snake loads its head, materials<br>
+and sounds at runtime.</li>
+<li>Documentation: <a href="https://4rev.github.io/rothenburg-series/guardianserpent/">https://4rev.github.io/rothenburg-series/guardianserpent/</a></li>
+</ul>
+<p>Guardian Serpent 1.0 — Pierogi3</p>
+<p><img src="hero.jpg" alt="Guardian Serpent striking from its tomb" style="width:100%;border-radius:4px;border:1px solid var(--rule)"></p>
+</main>
+</div>
+<footer><div class=in>
+  <span>Guardian Serpent &middot; v1.0 &middot; Unreal Engine 5.8 &middot; Win64</span>
+  <span>&copy; 2026 Pierogi3</span>
+  <a href="https://4rev.github.io/rothenburg-series/">The Rothenburg Series</a>
+</div></footer>
+</body>
+</html>
